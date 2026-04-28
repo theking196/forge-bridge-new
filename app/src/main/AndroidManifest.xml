@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.forge.bridge">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+
+    <!-- Forge OS permission -->
+    <permission
+        android:name="com.forge.bridge.permission.BIND_BRIDGE"
+        android:protectionLevel="signature"
+        android:label="Bind to Forge Bridge"
+        android:description="Allows Forge OS system apps to bind to the Bridge service" />
+
+    <application
+        android:name=".ForgeBridgeApp"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.ForgeBridge"
+        android:usesCleartextTraffic="false">
+
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.ForgeBridge">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".ui.webview.WebAuthActivity"
+            android:exported="false"
+            android:theme="@style/Theme.ForgeBridge" />
+
+        <service
+            android:name=".service.BridgeService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <service
+            android:name=".service.ForgeInterfaceService"
+            android:enabled="true"
+            android:exported="true"
+            android:permission="com.forge.bridge.permission.BIND_BRIDGE">
+            <intent-filter>
+                <action android:name="com.forge.bridge.IForgeBridge" />
+            </intent-filter>
+        </service>
+
+    </application>
+</manifest>
