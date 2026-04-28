@@ -42,19 +42,19 @@ class providerRoutes @Inject constructor(
     fun register(route: Route) {
         route.route("/providers") {
             get {
-                val providers = registry.getAll().map {
-                    ProviderResponseDto(
-                        id = it.providerId,
-                        name = it.providerName,
-                        type = it.providerId.split("-")[0],
-                        tier = "API",
-                        status = if (it.isAuthenticated()) "connected" else "disconnected",
-                        models = it.availableModels,
-                        features = it.features
-                    )
-                }
-                call.respond(mapOf("providers" to providers))
-            }
+    val providers = registry.getAll().map { adapter ->
+        ProviderResponseDto(
+            id = adapter.providerId,
+            name = adapter.providerName,
+            type = adapter.providerId.split("-")[0],
+            tier = "API",
+            status = if (runCatching { kotlinx.coroutines.runBlocking { adapter.isAuthenticated() } }.getOrDefault(false)) "connected" else "disconnected",
+            models = adapter.availableModels,
+            features = adapter.features
+        )
+    }
+    call.respond(mapOf("providers" to providers))
+}
 
             post {
                 val dto = call.receive<AddProviderDto>()
