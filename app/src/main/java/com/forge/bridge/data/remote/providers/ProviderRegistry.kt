@@ -31,7 +31,7 @@ class ProviderRegistry @Inject constructor(
 
     fun getAll(): List<ProviderAdapter> = adapters.values.toList()
 
-    fun getAvailable(): List<ProviderAdapter> = adapters.values.filter { 
-        runCatching { it.isAuthenticated() }.getOrDefault(false) 
-    }
+    fun getAvailable(): List<ProviderAdapter> = adapters.values.filter {
+    runCatching { kotlinx.coroutines.runBlocking { it.isAuthenticated() } }.getOrDefault(false)
+}
 }
