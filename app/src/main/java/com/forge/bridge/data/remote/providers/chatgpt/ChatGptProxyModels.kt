@@ -1,25 +1,14 @@
 package com.forge.bridge.data.remote.providers.chatgpt
 
-import com.google.gson.annotations.SerializedName
+import kotlinx.serialization.Serializable
 
-/**
- * ChatGPT internal API models based on reverse engineering research.
- * Sources: acheong08/ChatGPT [^187^], 0xdevalias gist [^176^], Medium reverse engineering [^180^]
- *
- * Internal endpoints:
- * - POST https://chat.openai.com/backend-api/conversation (send message)
- * - GET  https://chat.openai.com/backend-api/models (list models)
- * - GET  https://chat.openai.com/api/auth/session (get JWT access token from session)
- * - POST https://chat.openai.com/backend-api/moderations (content moderation)
- */
-
-// Request to /backend-api/conversation
+@Serializable
 data class ChatGptConversationRequest(
-    val action: String = "next", // "next" for follow-up, "variant" for first message
+    val action: String = "next",
     val messages: List<ChatGptMessage>? = null,
     val conversation_id: String? = null,
     val parent_message_id: String? = null,
-    val model: String = "auto", // auto, gpt-4o, gpt-4, etc.
+    val model: String = "auto",
     val timezone_offset_min: Int = -480,
     val suggestions: List<String> = emptyList(),
     val history_and_training_disabled: Boolean = false,
@@ -28,28 +17,31 @@ data class ChatGptConversationRequest(
     val supports_buffering: Boolean = true
 )
 
+@Serializable
 data class ChatGptMessage(
     val id: String,
     val author: Author,
     val content: Content,
-    val metadata: Map<String, Any> = emptyMap()
+    val metadata: Map<String, String> = emptyMap()
 )
 
+@Serializable
 data class Author(
-    val role: String // "user" or "assistant"
+    val role: String
 )
 
+@Serializable
 data class Content(
-    val content_type: String = "text", // text, image, etc.
+    val content_type: String = "text",
     val parts: List<String>
 )
 
+@Serializable
 data class ConversationMode(
     val kind: String = "primary_assistant"
 )
 
-// SSE response from /backend-api/conversation
-// Each line: data: {json}
+@Serializable
 data class ChatGptStreamEvent(
     val message: ChatGptStreamMessage? = null,
     val conversation_id: String? = null,
@@ -57,20 +49,22 @@ data class ChatGptStreamEvent(
     val finish_reason: String? = null
 )
 
+@Serializable
 data class ChatGptStreamMessage(
     val id: String? = null,
     val role: String? = null,
     val content: ChatGptStreamContent? = null,
     val end_turn: Boolean? = null,
-    val metadata: Map<String, Any>? = null
+    val metadata: Map<String, String>? = null
 )
 
+@Serializable
 data class ChatGptStreamContent(
     val content_type: String? = null,
     val parts: List<String>? = null
 )
 
-// Session response from /api/auth/session
+@Serializable
 data class ChatGptSession(
     val user: ChatGptUser? = null,
     val expires: String? = null,
@@ -78,6 +72,7 @@ data class ChatGptSession(
     val authProvider: String? = null
 )
 
+@Serializable
 data class ChatGptUser(
     val id: String? = null,
     val name: String? = null,
@@ -87,11 +82,12 @@ data class ChatGptUser(
     val groups: List<String>? = null
 )
 
-// Models response from /backend-api/models
+@Serializable
 data class ChatGptModelsResponse(
     val models: List<ChatGptModel>? = null
 )
 
+@Serializable
 data class ChatGptModel(
     val slug: String? = null,
     val max_tokens: Int? = null,
