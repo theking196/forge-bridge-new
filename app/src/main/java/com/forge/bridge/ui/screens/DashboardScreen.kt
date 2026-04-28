@@ -141,7 +141,7 @@ fun DashboardScreen(viewModel: BridgeViewModel) {
                     ) {
                         Text("➕ Anthropic (API Key)")
                     }
-                    Divider(modifier = Modifier.padding(vertical = 8.dp))
+                    HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
                     Text(
                         "Proxy Tier (Unofficial)",
                         style = MaterialTheme.typography.labelSmall,
